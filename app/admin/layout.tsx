@@ -58,6 +58,11 @@ export default function AdminLayout({
             label="Driver Management"
           />
 
+          <SidebarLink
+            href="/admin/create-driver"
+            label="Create Driver"
+          />
+
         </nav>
 
       </aside>

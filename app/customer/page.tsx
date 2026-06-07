@@ -22,6 +22,10 @@ export default function CustomerDashboard() {
   const [destination,
     setDestination] = useState("");
 
+  const [vehicleType,
+    setVehicleType] =
+    useState("any");
+
   const [suggestions,
     setSuggestions] = useState([]);
 
@@ -378,7 +382,10 @@ const estimatedFare =
 
             distanceKm,
 
-            estimatedFare
+            estimatedFare,
+
+            vehicleType:
+              vehicleType
           }
         );
 
@@ -520,6 +527,14 @@ const estimatedFare =
               }
             </p>
 
+            <p>
+              Vehicle:
+              {" "}
+              <span className="capitalize">
+                {activeRide.vehicleType}
+              </span>
+            </p>
+
           </div>
 
           <button
@@ -654,6 +669,96 @@ const estimatedFare =
               ₹530
 
             </p>
+
+          </div>
+
+          <div className="mt-5">
+            <h3 className="
+              font-semibold
+              mb-3
+            ">
+              Select Vehicle
+            </h3>
+
+            <div className="
+              grid
+              grid-cols-2
+              gap-3
+            ">
+
+              <button
+                onClick={() =>
+                  setVehicleType("any")
+                }
+                className={`
+                  p-3
+                  rounded-xl
+                  border
+                  ${
+                    vehicleType === "any"
+                      ? "bg-black text-white"
+                      : "bg-white"
+                  }
+                `}
+              >
+                Any
+              </button>
+
+              <button
+                onClick={() =>
+                  setVehicleType("mini")
+                }
+                className={`
+                  p-3
+                  rounded-xl
+                  border
+                  ${
+                    vehicleType === "mini"
+                      ? "bg-black text-white"
+                      : "bg-white"
+                  }
+                `}
+              >
+                Mini
+              </button>
+
+              <button
+                onClick={() =>
+                  setVehicleType("sedan")
+                }
+                className={`
+                  p-3
+                  rounded-xl
+                  border
+                  ${
+                    vehicleType === "sedan"
+                      ? "bg-black text-white"
+                      : "bg-white"
+                  }
+                `}
+              >
+                Sedan
+              </button>
+
+              <button
+                onClick={() =>
+                  setVehicleType("suv")
+                }
+                className={`
+                  p-3
+                  rounded-xl
+                  border
+                  ${
+                    vehicleType === "suv"
+                      ? "bg-black text-white"
+                      : "bg-white"
+                  }
+                `}
+              >
+                SUV
+              </button>
+
+            </div>
 
           </div>
 

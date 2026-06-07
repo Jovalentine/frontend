@@ -121,10 +121,21 @@ export default function DriverDashboard() {
 
           snapshot.forEach((docSnap) => {
 
-            data.push({
-              id: docSnap.id,
-              ...docSnap.data()
-            });
+            const ride = docSnap.data();
+
+            // VEHICLE TYPE FILTER
+            if (
+              ride.vehicleType === "any" ||
+              ride.vehicleType ===
+                userData?.vehicleType
+            ) {
+
+              data.push({
+                id: docSnap.id,
+                ...ride
+              });
+
+            }
 
           });
 
@@ -497,6 +508,23 @@ export default function DriverDashboard() {
                     ride
                     .estimatedFare
                   }
+                </p>
+
+                <p className="
+                  mt-2
+                  text-sm
+                  text-gray-600
+                ">
+                  Vehicle:
+                  {" "}
+                  <span className="
+                    capitalize
+                    font-semibold
+                  ">
+                    {
+                      ride.vehicleType
+                    }
+                  </span>
                 </p>
 
                 <button
